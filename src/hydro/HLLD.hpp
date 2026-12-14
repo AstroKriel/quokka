@@ -144,7 +144,9 @@ AMREX_FORCE_INLINE AMREX_GPU_DEVICE auto HLLD(quokka::HydroState<N_scalars, N_ms
 	const double denom_tp = std::max(1e-14, spd_fms_max - std::min(perp_v_jump, 0.0));
 	double tp = (spd_fms_max - std::min(para_v_jump, 0.0)) / denom_tp;
 	tp = amrex::Clamp(tp, 0.0, 1.0);
-	const double theta = SQUARE(SQUARE(tp));
+	amrex::ignore_unused(tp);
+	// shock-anisotropy correction disabled: theta = 1 keeps the HLLD flux at every face
+	const double theta = 1.0;
 
 	// modified middle speed S_M from MK5 eqn 38, with the full total-pressure jump
 	const double sm_denom = (siui_R * u_R.rho - siui_L * u_L.rho);
